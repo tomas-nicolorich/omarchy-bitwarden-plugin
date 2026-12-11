@@ -271,6 +271,8 @@ Item {
                   onAccepted: {
                     if (text.trim()) {
                       authRoot.unlockRequested(text)
+                    } else if (!text && authRoot.quickUnlockAvailable && !authRoot.isBusy) {
+                      authRoot.quickUnlockRequested()
                     }
                   }
                 }
@@ -279,7 +281,7 @@ Item {
                   anchors.left: parent.left
                   anchors.right: parent.right
                   anchors.verticalCenter: parent.verticalCenter
-                  text: "Enter master password..."
+                  text: authRoot.quickUnlockAvailable ? "Press ↵, or type master password..." : "Enter master password..."
                   color: authRoot.muted
                   font.family: "sans-serif"
                   font.pixelSize: Style.font.body

@@ -109,8 +109,24 @@ Item {
         ma.clicked(null)
         check(quickUnlocks === 2, "every click emits quickUnlockRequested")
       }
+
+      // 3b. Enter in the empty password field does the same as the button.
+      quickUnlocks = 0
+      authView.unlockInput.accepted()
+      check(quickUnlocks === 1, "Enter in the empty field emits quickUnlockRequested")
+      authView.isBusy = true
+      authView.unlockInput.accepted()
+      check(quickUnlocks === 1, "Enter while busy starts no second prompt")
+      authView.isBusy = false
+      authView.unlockInput.text = "fake password"
+      authView.unlockInput.accepted()
+      check(quickUnlocks === 1, "Enter with a typed password uses the password")
+      authView.unlockInput.text = ""
+
       authView.quickUnlockAvailable = false
       check(button.visible === false, "readiness lost hides the button again")
+      authView.unlockInput.accepted()
+      check(quickUnlocks === 1, "Enter does nothing without a retained key")
     }
 
     // --- Root wiring source-grep: OmarchyBitwarden.qml must feed the real
