@@ -138,7 +138,32 @@ ScrollView {
         }
       }
       Text {
-        text: "Copy Primary Credential (Password / Card / Key)"
+        text: "Type Login / Copy Card or Key"
+        color: emptyInspectorRoot.muted
+        font.pixelSize: Style.font.caption
+        Layout.fillWidth: true
+        wrapMode: Text.WordWrap
+      }
+
+      // Ctrl+P
+      Rectangle {
+        implicitHeight: 20
+        implicitWidth: kP.implicitWidth + 10
+        radius: 3
+        color: Qt.rgba(emptyInspectorRoot.foreground.r, emptyInspectorRoot.foreground.g, emptyInspectorRoot.foreground.b, 0.08)
+        border.color: emptyInspectorRoot.borderColor
+        border.width: 1
+        Text {
+          id: kP
+          anchors.centerIn: parent
+          text: "Ctrl + P"
+          color: emptyInspectorRoot.foreground
+          font.pixelSize: Style.font.caption
+          font.weight: Font.Medium
+        }
+      }
+      Text {
+        text: "Copy Password"
         color: emptyInspectorRoot.muted
         font.pixelSize: Style.font.caption
         Layout.fillWidth: true

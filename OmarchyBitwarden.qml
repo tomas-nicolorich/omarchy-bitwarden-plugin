@@ -2193,7 +2193,35 @@ Item {
     if (request.field === "totp") {
       if (root.currentTotp.ttl > 0) root.copyItemTotp(item)
     } else if (request.field === "username") root.copyItemUsername(item)
+    else if (request.field === "primary" && item.type_name === "login") root.autotypeItem(item)
     else root.executePrimaryAction(item)
+  }
+
+  // The engine types into the focused window, so the overlay closes first.
+  function autotypeItem(item) {
+    var generation = root.authState.lock_generation
+    if (!generation) {
+      root.errorMessage = "Vault session is changing. Try again after it unlocks."
+      return
+    }
+    if (autotypeProc.running) {
+      root.errorMessage = "Another login is still being typed."
+      return
+    }
+    autotypeProc.command = [root.helperPath, "type", item.id, "--expected-lock-generation", generation]
+    root.dismiss()
+    autotypeProc.running = true
+  }
+
+  // The overlay is hidden while the engine types, so errors need a notification.
+  function handleAutotypeReply(text) {
+    var reply = null
+    try { reply = JSON.parse(text) } catch (e) {}
+    if (reply && reply.ok === true) return
+    var reason = (reply && reply.error) || "The installed omawarden engine may not support autotype."
+    root.logWarn("omarchy:autotype", reason)
+    autotypeNoticeProc.command = ["omarchy-notification-send", "-u", "critical", "Could not type the login", reason]
+    autotypeNoticeProc.running = true
   }
 
   function executePrimaryAction(item) {
@@ -2445,8 +2473,9 @@ Item {
     }
 
     if (item.type_name === "login" && item.login) {
+      actions.push({ label: "Type Login", icon: "\uf11c", shortcut: "↵", action: function() { root.autotypeItem(item) } })
       if (item.login.password) {
-        actions.push({ label: "Copy Password", icon: "\uf023", shortcut: "↵", action: function() { root.copyToClipboard(item.login.password, true, "password") } })
+        actions.push({ label: "Copy Password", icon: "\uf023", shortcut: "Ctrl+P", action: function() { root.copyToClipboard(item.login.password, true, "password") } })
       }
       if (item.login.username) {
         actions.push({ label: "Copy Username (" + item.login.username + ")", icon: "\uf007", shortcut: "Ctrl+U", action: function() { root.copyToClipboard(item.login.username, false, "username") } })
@@ -3218,6 +3247,12 @@ Item {
         sequence: "Ctrl+U"
         enabled: root.opened && root.effectiveView === "search" && root.highlightedItem !== null && !root.hasActiveModal
         onActivated: root.requestFieldCopy("username")
+      }
+
+      Shortcut {
+        sequence: "Ctrl+P"
+        enabled: root.opened && root.effectiveView === "search" && root.highlightedItem !== null && !root.hasActiveModal
+        onActivated: root.requestFieldCopy("password")
       }
 
       Shortcut {
@@ -5744,6 +5779,24 @@ Item {
       waitForEnd: true
       onStreamFinished: root.handleProcessStderr(text, "omawarden:clipboard")
     }
+  }
+
+  Process {
+    id: autotypeProc
+    command: []
+    stdout: StdioCollector {
+      waitForEnd: true
+      onStreamFinished: root.handleAutotypeReply(text)
+    }
+    stderr: StdioCollector {
+      waitForEnd: true
+      onStreamFinished: root.handleProcessStderr(text, "omawarden:autotype")
+    }
+  }
+
+  Process {
+    id: autotypeNoticeProc
+    command: []
   }
 
   Process {

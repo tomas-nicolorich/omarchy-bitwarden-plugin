@@ -62,12 +62,12 @@ Item {
     check(overlay.rememberedItemId === "beta" && overlay.searchQuery === "", "short follow-up retained the wrong state")
     refreshList([c, a, b])
     warmOpen("beta")
-    overlay.requestFieldCopy("primary")
-    check(overlay.pendingFieldCopy.id === "beta" && !overlay.selectedItem, "early Enter lost its target")
+    overlay.requestFieldCopy("password")
+    check(overlay.pendingFieldCopy.id === "beta" && !overlay.selectedItem, "early Ctrl+P lost its target")
     refreshList([b, c, a]) // an unrelated sync reorders the rows during verification
     check(overlay.highlightedItem.id === "beta" && overlay.searchQuery === "", "refresh changed the target or restored the query")
     statusProc.reply(session)
-    check(!listProc.running && copiedText() === "pass-b", "Enter needed a list reload or copied the wrong password")
+    check(!listProc.running && copiedText() === "pass-b", "Ctrl+P needed a list reload or copied the wrong password")
 
     closeOnBeta()
     warmOpen("beta")
@@ -80,7 +80,7 @@ Item {
 
     closeOnBeta()
     warmOpen("beta")
-    overlay.requestFieldCopy("primary")
+    overlay.requestFieldCopy("password")
     select("alpha")
     statusProc.reply(session)
     check(!overlay.pendingFieldCopy && !processEnding("copy", "30").running, "navigation redirected a queued copy")
@@ -123,7 +123,7 @@ Item {
     overlay.refreshAuthStatus()
     closeOnBeta()
     warmOpen("beta")
-    overlay.requestFieldCopy("primary")
+    overlay.requestFieldCopy("password")
     statusProc.reply(session)
     check(!overlay.selectedItem && overlay.pendingFieldCopy, "old status validated a new view")
     overlay.refreshAuthStatus()
@@ -144,7 +144,7 @@ Item {
 
     closeOnBeta()
     warmOpen("beta")
-    overlay.requestFieldCopy("primary")
+    overlay.requestFieldCopy("password")
     overlay.applyConfig({ server_url: "https://second.example" })
     statusProc.reply(session)
     check(!overlay.highlightedItem && !overlay.pendingFieldCopy && !processEnding("copy", "30").running, "server switch kept the old copy")
@@ -153,7 +153,7 @@ Item {
     listProc.reply([a, b])
     closeOnBeta()
     warmOpen("beta")
-    overlay.requestFieldCopy("primary")
+    overlay.requestFieldCopy("password")
     overlay.doLock()
     check(overlay.authState.status === "unlocked" && !overlay.pendingFieldCopy && !overlay.highlightedItem,
           "pending lock claimed success or retained the selected credential")

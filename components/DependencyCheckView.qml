@@ -116,7 +116,7 @@ Item {
         var ver = match[2]
         for (var j = 0; j < dependencyModel.count; j++) {
           var item = dependencyModel.get(j)
-          if (item.pkgName === name || item.aurPkgName === name || (item.pkgName === "omawarden" && (name === "omawarden-bin" || name === "omawarden-git"))) {
+          if (item.pkgName === name || item.aurPkgName === name || (item.pkgName === "omawarden" && (name === "omawarden-bin" || name === "omawarden-git" || name === "omawarden-autotype"))) {
             if (item.pkgName === "omawarden" && !isEngineVersionSatisfied(ver)) {
               dependencyModel.setProperty(j, "status", "missing")
               dependencyModel.setProperty(j, "version", ver)

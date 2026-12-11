@@ -101,6 +101,11 @@ Item {
     check(missingAfterGit.length === 0, "all dependencies satisfied with omawarden-git >= 0.8.1, missing length is 0")
     check(depView.missingPackages.length === 0, "depView.missingPackages is empty when omawarden-git >= 0.8.1 is installed")
 
+    // 7e. The package of the engine fork that has autotype
+    depView.resetToChecking()
+    depView.parsePacmanStdout("omawarden-autotype 0.20.0.r287.g4f7d2b3-1\nlibsecret 0.21.7-1\nwl-clipboard 1:2.3.0-1\n")
+    check(depView.finalizeCheck().length === 0, "omawarden is satisfied by omawarden-autotype")
+
     // 8. Signals test
     var recheckEmitted = false
     var installEmitted = false

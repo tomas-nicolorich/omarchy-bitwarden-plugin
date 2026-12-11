@@ -82,7 +82,8 @@ With **Remember Last Search State** off, the overlay opens with an empty search 
 
 | Shortcut                               | Description                                                               |
 | :------------------------------------- | :------------------------------------------------------------------------ |
-| <kbd>Enter</kbd>                       | Copy primary credential (Password / Card Number / Public Key)             |
+| <kbd>Enter</kbd>                       | Type the selected login into the previous window; other items: copy primary credential (Card Number / Public Key) |
+| <kbd>Ctrl</kbd> + <kbd>P</kbd>         | Copy password                                                             |
 | <kbd>Ctrl</kbd> + <kbd>Enter</kbd>     | Copy live TOTP code                                                       |
 | <kbd>Ctrl</kbd> + <kbd>U</kbd>         | Copy username                                                             |
 | <kbd>Ctrl</kbd> + <kbd>T</kbd>         | Toggle field / secret visibility (passwords, keys, card codes, etc.)      |
